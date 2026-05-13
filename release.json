@@ -1,0 +1,27 @@
+{
+  "host": ["global"],
+  "port": 22,
+  "username": "root",
+  "steps": [
+    {
+      "type": "command",
+      "command": "mkdir -p /www/wwwroot/telegram-timeout"
+    },
+    {
+      "type": "upload",
+      "local": "./dist",
+      "remote": "/www/wwwroot/telegram-timeout",
+      "pattern": "**/*"
+    },
+    {
+      "type": "upload",
+      "local": "./ecosystem.config.cjs",
+      "remote": "/www/wwwroot/telegram-timeout/ecosystem.config.cjs"
+    },
+    {
+      "type": "upload",
+      "local": "./package.json",
+      "remote": "/www/wwwroot/telegram-timeout/package.json"
+    }
+  ]
+}
